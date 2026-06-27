@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Глобальные стили хорror-сайта */
+
+:root {
+  --wiki-bg: #f6f6f6;
+  --wiki-text: #222;
+  --horror-red: #8b0000;
+  --horror-glow: #ff2222;
+}
+
+/* Старый фильтр — эффект монитора 2005 года */
+.wiki-vintage {
+  filter: sepia(0.08) contrast(1.05);
+}
+
+/* Сканлайны CRT */
+.crt-overlay {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.03) 0px,
+    rgba(0, 0, 0, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+/* Скрытые символы шифра — видны при выделении */
+.cipher-hidden {
+  color: transparent;
+  user-select: text;
+  cursor: text;
+}
+
+.cipher-hidden::selection {
+  color: #cc0000;
+  background: rgba(204, 0, 0, 0.2);
+}
+
+/* Глитч-эффект */
+.glitch-active {
+  animation: glitch-skew 0.3s infinite;
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); filter: hue-rotate(0deg); }
+  20% { transform: skew(-2deg); filter: hue-rotate(90deg); }
+  40% { transform: skew(2deg); filter: hue-rotate(180deg); }
+  60% { transform: skew(-1deg); filter: hue-rotate(270deg); }
+  80% { transform: skew(1deg); }
+  100% { transform: skew(0deg); filter: hue-rotate(0deg); }
+}
+
+@keyframes text-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.3; }
+  94% { opacity: 1; }
+  96% { opacity: 0.5; }
+  97% { opacity: 1; }
+}
+
+.text-flicker {
+  animation: text-flicker 4s infinite;
+}
+
+.camera-flash {
+  animation: flash 0.5s ease-out;
+}
+
+@keyframes flash {
+  0% { background: white; opacity: 1; }
+  100% { background: transparent; opacity: 0; }
+}
+
+.bsod {
+  background: #0000aa;
+  color: white;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.peek-warning {
+  background: rgba(139, 0, 0, 0.95);
+  animation: peek-pulse 1s ease-in-out infinite;
+}
+
+@keyframes peek-pulse {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+.turn-around {
+  font-family: var(--font-creepster), cursive;
+  text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #8b0000;
+  animation: turn-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes turn-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+.wiki-content h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.8em;
+  font-weight: normal;
+  border-bottom: 1px solid #a2a9b1;
+  padding-bottom: 0.25em;
+}
+
+.wiki-content h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5em;
+  font-weight: normal;
+  border-bottom: 1px solid #a2a9b1;
+  margin-top: 1em;
+  padding-bottom: 0.15em;
+}
+
+.wiki-content a {
+  color: #0645ad;
+  text-decoration: none;
+}
+
+.wiki-content a:visited {
+  color: #0b0080;
+}
+
+.wiki-content a:hover {
+  text-decoration: underline;
+}
+
+.wiki-infobox {
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  font-size: 88%;
+  line-height: 1.5;
+}
+
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-left: 1px solid #ccc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #ece9d8, #d4d0c8);
+  border: 1px solid #888;
+}
